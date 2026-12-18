@@ -1,0 +1,16 @@
+[package]
+name = "rustgram-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "GPUI views, custom Telegram-style components, themes, and layout engine for RustGram-Desktop."
+
+[lints]
+workspace = true
+
+[dependencies]
+gpui.workspace = true
+rustgram-core.workspace = true
+tracing.workspace = true

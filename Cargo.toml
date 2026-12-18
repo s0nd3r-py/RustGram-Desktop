@@ -1,0 +1,55 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/rustgram-core",
+    "crates/rustgram-ui",
+    "crates/rustgram-desktop",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["RustGram Contributors"]
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/s0nd3r-py/RustGram-Desktop"
+homepage = "https://github.com/s0nd3r-py/RustGram-Desktop"
+description = "A blazing-fast, GPU-accelerated Telegram Desktop client written in pure Rust using Zed's GPUI."
+keywords = ["telegram", "gpui", "mtproto", "desktop", "rust"]
+categories = ["gui", "network-programming"]
+
+[workspace.dependencies]
+rustgram-core = { path = "crates/rustgram-core" }
+rustgram-ui = { path = "crates/rustgram-ui" }
+
+# UI & Rendering
+gpui = "0.3.0"
+
+# Telegram MTProto & Async Runtime
+grammers-client = "0.12.0"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time"] }
+
+# Serialization, Errors, Logging & Config
+anyhow = "1"
+dotenvy = "0.15"
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[workspace.lints.rust]
+unsafe_code = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

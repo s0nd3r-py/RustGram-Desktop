@@ -1,0 +1,25 @@
+[package]
+name = "rustgram-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Main binary entry point, window management, and OS integration for RustGram-Desktop."
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "rustgram-desktop"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+dotenvy.workspace = true
+gpui.workspace = true
+rustgram-core.workspace = true
+rustgram-ui.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

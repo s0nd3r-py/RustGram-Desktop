@@ -1,0 +1,18 @@
+[package]
+name = "rustgram-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "MTProto networking, session management, local caching, and business logic for RustGram-Desktop."
+
+[lints]
+workspace = true
+
+[dependencies]
+grammers-client.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
